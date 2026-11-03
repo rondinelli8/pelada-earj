@@ -1948,6 +1948,7 @@ const POSICOES = {
   'João Victor Orelha':        'GK',
   'João Victor Orelha (Goleiro)': 'GK',
   'Leandro Santiago (Goleiro)': 'GK',
+  'Hugo (Goleiro)':            'GK',
   'Leandro Santiago':          'GK',
   // ZAG
   'Marcelo Kasper':    'ZAG',
