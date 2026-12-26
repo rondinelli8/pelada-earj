@@ -717,6 +717,8 @@ function renderRanking() {
         jogos: s.jogos, vitorias: s.vitorias, empates: s.empates, derrotas: s.derrotas,
         gols: s.gols, assists: s.assists, g_a: s.gols + s.assists,
         g_a_jogo: s.jogos > 0 ? (s.gols + s.assists) / s.jogos : 0,
+        gols_jogo: s.jogos > 0 ? s.gols / s.jogos : 0,
+        assists_jogo: s.jogos > 0 ? s.assists / s.jogos : 0,
         pontos: s.pontos,
         aproveitamento: s.jogos > 0 ? (s.pontos / (s.jogos * 3)) * 100 : 0,
         presenca: totalPartidasEarly ? Math.round(s.jogos / totalPartidasEarly * 100) : null,
@@ -733,6 +735,8 @@ function renderRanking() {
         jogos: s.jogos, vitorias: s.vitorias, empates: s.empates, derrotas: s.derrotas,
         gols: s.gols, assists: s.assists, g_a: s.g_a,
         g_a_jogo: s.jogos > 0 ? s.g_a / s.jogos : 0,
+        gols_jogo: s.jogos > 0 ? s.gols / s.jogos : 0,
+        assists_jogo: s.jogos > 0 ? s.assists / s.jogos : 0,
         pontos: s.pontos, aproveitamento: s.aproveitamento,
         presenca: totalPartidasEarly ? Math.round(s.jogos / totalPartidasEarly * 100) : null,
         partidas: j.partidas || [],
@@ -741,7 +745,9 @@ function renderRanking() {
     });
   }
 
-  const minJogos = (metrica === 'aproveitamento' || metrica === 'aproveitamento_pior')
+  // Corte mínimo de jogos para métricas de média (aproveitamento e por jogo)
+  const METRICAS_COM_CORTE = ['aproveitamento', 'aproveitamento_pior', 'gols_jogo', 'assists_jogo', 'g_a_jogo'];
+  const minJogos = METRICAS_COM_CORTE.includes(metrica)
     ? (usandoMes ? 3 : 15)
     : 0;
   const sortKey  = metrica === 'aproveitamento_pior' ? 'aproveitamento' : metrica;
@@ -756,7 +762,8 @@ function renderRanking() {
 
   const metricaLabels = {
     pontos: '🏆 Pontos', gols: '⚽ Gols', assists: '👟 Assistências',
-    g_a: '🎯 G+A', g_a_jogo: '🎯 G+A/J', aproveitamento: '📈 Aproveitamento',
+    g_a: '🎯 G+A', g_a_jogo: '🎯 G+A/Jogo', gols_jogo: '⚽ Gols/Jogo', assists_jogo: '👟 Assist/Jogo',
+    aproveitamento: '📈 Aproveitamento',
     aproveitamento_pior: '📉 Pior Aproveitamento', jogos: '🏟️ Jogos',
     vitorias: '✅ Vitórias', empates: '🤝 Empates', derrotas: '❌ Derrotas',
   };
@@ -778,7 +785,7 @@ function renderRanking() {
 
   const tbody = document.querySelector('#ranking-table tbody');
   tbody.innerHTML = view.length === 0
-    ? _emptyTd(14, "search", "Nenhum dado para este filtro", "Tente outro período ou métrica")
+    ? _emptyTd(16, "search", "Nenhum dado para este filtro", "Tente outro período ou métrica")
     : view.map((p, i) => {
         const rankTd = (usarMedalhas && i < 3)
           ? `<td class="num rank-medal">${['🥇','🥈','🥉'][i]}</td>`
@@ -799,6 +806,8 @@ function renderRanking() {
           <td class="num ${hl('gols')}">${p.gols}</td>
           <td class="num ${hl('assists')}">${p.assists}</td>
           <td class="num ${hl('g_a')}">${p.g_a}</td>
+          <td class="num ${hl('gols_jogo')}">${p.gols_jogo.toFixed(2).replace('.', ',')}</td>
+          <td class="num ${hl('assists_jogo')}">${p.assists_jogo.toFixed(2).replace('.', ',')}</td>
           <td class="num ${hl('g_a_jogo')}">${p.g_a_jogo.toFixed(2).replace('.', ',')}</td>
           <td class="num ${hl('aproveitamento') || hl('aproveitamento_pior')}">${p.aproveitamento.toFixed(1).replace('.', ',')}%</td>
           ${totalPartidas !== null
@@ -891,6 +900,8 @@ const METRICA_LABELS = {
   assists:           '👟 Assists',
   g_a:               '🎯 G+A',
   g_a_jogo:          '🎯 G+A/J',
+  gols_jogo:         '⚽ Gols/J',
+  assists_jogo:      '👟 Assist/J',
 };
 
 function isMobile() { return window.innerWidth <= 768; }

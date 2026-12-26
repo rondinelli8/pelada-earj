@@ -1851,3 +1851,10 @@ html.dark .site-crest,
   .h2h-duo-num { font-size:18px; }
 }
 
+
+/* ─── 26/12/2026: ranking com 16 colunas (G/J e A/J) ─── */
+#ranking-table thead th,
+#ranking-table tbody td { padding-left: 9px; padding-right: 9px; }
+/* Deixa a tabela rolar dentro da moldura em vez de alargar a página */
+.tab-main-content, .ranking-grid > .ranking-block { min-width: 0; }
+.ranking-type-panel { min-width: 0; max-width: 100%; }

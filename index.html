@@ -30,7 +30,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="style_v2.css?v=26" />
+  <link rel="stylesheet" href="style_v2.css?v=27" />
 </head>
 <body>
   <!-- ════════════ LOADING OVERLAY ════════════ -->
@@ -172,7 +172,9 @@
                       <th class="num sortable" data-sort="gols">⚽ G</th>
                       <th class="num sortable" data-sort="assists">👟 A</th>
                       <th class="num sortable" data-sort="g_a">🎯 G+A</th>
-                      <th class="num sortable" data-sort="g_a_jogo">🎯 /J</th>
+                      <th class="num sortable" data-sort="gols_jogo" title="Gols por jogo">⚽ G/J</th>
+                      <th class="num sortable" data-sort="assists_jogo" title="Assistências por jogo">👟 A/J</th>
+                      <th class="num sortable" data-sort="g_a_jogo" title="Gols + assistências por jogo">🎯 G+A/J</th>
                       <th class="num sortable" data-sort="aproveitamento">📈 %</th>
                       <th class="num sortable th-presenca" data-sort="presenca">📅 %</th>
                       <th>Últimos 5 jogos</th>
@@ -307,6 +309,7 @@
             <li><strong>🏆 Pontos:</strong> 3 por vitória, 1 por empate, 0 por derrota.</li>
             <li><strong>📈 Aproveitamento:</strong> % de pontos sobre o máximo possível (jogos × 3).</li>
             <li><strong>🎯 G+A:</strong> soma de gols e assistências.</li>
+            <li><strong>G/J, A/J e G+A/J:</strong> médias por jogo. Ao ordenar por elas ou por aproveitamento, só entra quem tem pelo menos 15 jogos no período (3 ao filtrar por mês).</li>
             <li><strong>Forma:</strong> últimas 5 partidas (✅ V · 🤝 E · ❌ D).</li>
             <li>🧤 Goleiros aparecem em tabela separada nos rankings.</li>
           </ul>
@@ -363,7 +366,7 @@
   </div>
 
   <script src="data.js"></script>
-  <script src="app_v2.js?v=26"></script>
+  <script src="app_v2.js?v=27"></script>
 
   <!-- Esconde o overlay após a inicialização da app -->
   <script>
