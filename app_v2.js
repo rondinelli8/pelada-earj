@@ -1950,6 +1950,9 @@ const POSICOES = {
   'Leandro Santiago (Goleiro)': 'GK',
   'Hugo (Goleiro)':            'GK',
   'Leandro Santiago':          'GK',
+  'Weto (Goleiro)':            'GK',
+  'Lohan Castro (Goleiro)':    'GK',
+  'Kadu (Goleiro)':            'GK',
   // ZAG
   'Marcelo Kasper':    'ZAG',
   'Vitor Lucena':      'ZAG',
@@ -2003,6 +2006,87 @@ const POSICOES = {
   'Patrick Scheloto':  'ATA',
   'Patrick Sacchetto': 'ATA',
   // Jogadores não listados aqui → EXT (aparecem por último)
+  // -- Adicionados em 15/12/2026 (posição = seção mais frequente nas listas do chat de 2026; Extra = EXT) --
+  'Andre Naveiro':               'ZAG',
+  'André N':                     'ZAG',
+  'Henrique Winter':             'ZAG',
+  'JP Cabral':                   'ZAG',
+  'Matheus Pacheco':             'ZAG',
+  'PH':                          'ZAG',
+  'Vico':                        'ZAG',
+  'Berna (Fabregas)':            'LAT',
+  'Fabricio Lima':               'LAT',
+  'Fabrício (Luca)':             'LAT',
+  'Matheus Montoni':             'LAT',
+  'Pepe':                        'LAT',
+  'Rafael Castelo':              'LAT',
+  'Tarcísio':                    'LAT',
+  'Ygor (Kasper)':               'LAT',
+  'Alan Jesus':                  'MEI',
+  'Amorim (Faveret)':            'MEI',
+  'Andre Leal':                  'MEI',
+  'Andrei':                      'MEI',
+  'Arthur Cunha':                'MEI',
+  'Bruno Gomes':                 'MEI',
+  'Eduardo Charif':              'MEI',
+  'Eduardo Heringer':            'MEI',
+  'Felipe Abreu':                'MEI',
+  'Felipe Pinto':                'MEI',
+  'Felipe Rodrigues':            'MEI',
+  'Frederico Tremonti':          'MEI',
+  'Gustavo Linhares':            'MEI',
+  'Gustavo Prisco':              'MEI',
+  'Henrique Baltazar':           'MEI',
+  'João Antonio':                'MEI',
+  'João Pedro Lemos':            'MEI',
+  'João Pedro Salgado':          'MEI',
+  'Lucas Lopes':                 'MEI',
+  'Mauricio':                    'MEI',
+  'Patrick Lopes':               'MEI',
+  'Phelipe':                     'MEI',
+  'Rael Senna':                  'MEI',
+  'Renato Vianna':               'MEI',
+  'TH':                          'MEI',
+  'Wilson Cordeiro':             'MEI',
+  'Zinho':                       'MEI',
+  'Lucas Ferreira':              'ATA',
+  'Renato França':               'ATA',
+  'Victor Leubeck':              'ATA',
+  'Arthur':                      'EXT',
+  'Barros':                      'EXT',
+  'Bernardo':                    'EXT',
+  'Cadu':                        'EXT',
+  'Daniel Lampert':              'EXT',
+  'Denis Lima':                  'EXT',
+  'Diego Vaz':                   'EXT',
+  'Felipe (Tabet)':              'EXT',
+  'Ferneda (Brone)':             'EXT',
+  'Flávio':                      'EXT',
+  'Gabriel Buffet':              'EXT',
+  'Gabriel Gastim':              'EXT',
+  'Gabriel Gentil':              'EXT',
+  'Greg':                        'EXT',
+  'Guilherme Pin':               'EXT',
+  'Hugo Strang':                 'MEI',
+  'João Eduardo':                'EXT',
+  'João Marcelo (Luca)':         'EXT',
+  'Luiz Boesel':                 'EXT',
+  'Mateus Mendes':               'EXT',
+  'Miguel (PH)':                 'EXT',
+  'Nuno (Cereja)':               'EXT',
+  'Pet':                         'EXT',
+  'Toninho':                     'EXT',
+  'Viking':                      'EXT',
+  'Vinicius Lima':               'EXT',
+  'Vitor Hipólito':              'EXT',
+  'Yan Vidal':                   'EXT',
+  // -- Adicionados em 26/12/2026 (partida de 21/12) --
+  'Pedro Salgueiro':             'ZAG',
+  'Ricardo (Fabrício)':          'LAT',
+  'Gabriel Puga':                'EXT',
+  'Luan (PH)':                   'EXT',
+  'Mike (Fabrício)':             'EXT',
+  'Magal (Fabrício)':            'EXT',
 };
 
 function renderPartidaCard(p) {
@@ -2035,8 +2119,8 @@ function renderPartidaCard(p) {
       const jogadores = p.times[t]
         .slice()
         .sort((a, b) => {
-          const posA = POS_ORDEM[POSICOES[a.nome] ?? 'EXT'] ?? 5;
-          const posB = POS_ORDEM[POSICOES[b.nome] ?? 'EXT'] ?? 5;
+          const posA = POS_ORDEM[POSICOES[a.nome] ?? (a.nome.includes('(Goleiro)') ? 'GK' : 'EXT')] ?? 5;
+          const posB = POS_ORDEM[POSICOES[b.nome] ?? (b.nome.includes('(Goleiro)') ? 'GK' : 'EXT')] ?? 5;
           if (posA !== posB) return posA - posB;
           return (b.gols + b.assists) - (a.gols + a.assists) || a.nome.localeCompare(b.nome, 'pt-BR');
         })
@@ -2044,8 +2128,9 @@ function renderPartidaCard(p) {
           const tags = [];
           if (j.gols)    tags.push(`<span class="stat-icon">\u26BD${j.gols > 1 ? ' '+j.gols : ''}</span>`);
           if (j.assists) tags.push(`<span class="stat-icon">\uD83D\uDC5F${j.assists > 1 ? ' '+j.assists : ''}</span>`);
+          if (j.gols_contra) tags.push(`<span class="stat-icon gol-contra" title="Gol contra"><svg class="bola-vermelha" viewBox="0 0 20 20" width="1.1em" height="1.1em" style="vertical-align:-0.18em" aria-label="Gol contra"><circle cx="10" cy="10" r="9" fill="#d32f2f" stroke="#7f1010" stroke-width="1"/><polygon points="10,6 13.3,8.4 12,12.2 8,12.2 6.7,8.4" fill="#fff"/><path d="M10 6V1.5M13.3 8.4l4.2-1.4M12 12.2l2.6 3.7M8 12.2l-2.6 3.7M6.7 8.4L2.5 7" stroke="#fff" stroke-width="1.2" fill="none"/></svg>${j.gols_contra > 1 ? ' '+j.gols_contra : ''}</span>`);
           const tagStr = tags.length ? `<span class="stat-tags">${tags.join('')}</span>` : '';
-          const isGK = POSICOES[j.nome] === 'GK';
+          const isGK = POSICOES[j.nome] === 'GK' || j.nome.includes('(Goleiro)');
           const gkBadge = isGK ? '<span class="gk-badge">GK</span>' : '';
           return `<li data-jogador="${escapeAttr(j.nome)}" class="clickable">
                     <span class="jog-nome">${escapeHtml(j.nome.replace(' (Goleiro)', ''))}${gkBadge}</span>${tagStr}
